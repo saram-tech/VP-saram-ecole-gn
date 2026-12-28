@@ -2,7 +2,7 @@
 
 Application de gestion des notes, des élèves et des documents pour l’école primaire en Guinée.
 
-**Ouvrir l’application :** https://saram-ecole-gn.vercel.app
+**Ouvrir l’application :** https://vp-saram-ecole-gn.vercel.app
 
 ## Fonctions principales
 
