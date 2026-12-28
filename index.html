@@ -144,7 +144,7 @@ var _React = React,
 
 // ═══ LICENCE : gratuit jusqu'au 31/01/2027, puis code d'activation par appareil ═══
 var LIC_FIN = new Date(2027, 1, 1).getTime(), LIC_CLE = {"kty":"EC","crv":"P-256","x":"_jNQuUHPzKPVbf22tZ3jFVwtD-uurreaSCJQBpsf98M","y":"uZ0Buk_TQwlsH3QkNuIm9QdPSDoKJ9UIoIIrK9ezx9M"}, LIC_OK = false, LIC_JUSQUA = "";
-var LIC_CONTACT = "Prix : 50 000 GNF par appareil, jusqu'au 30/09/2027. Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l'identifiant de votre appareil.";
+var LIC_CONTACT = "Prix par appareil jusqu'au 30/09/2027 : 1 classe 50 000 GNF, jusqu'à 6 classes 200 000 GNF, illimité 350 000 GNF. Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l'identifiant de votre appareil.";
 function licLire(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
 function licGarder(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function licId() {
@@ -199,21 +199,77 @@ window.addEventListener("online", licHeureServeur);
 function licOctets(s) { return Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); }); }
 async function licVerifier(code) {
   try {
-    var m = String(code).replace(/\s+/g, "").match(/^(\d{8})\.([\w-]{86})$/);
+    var m = String(code).replace(/\s+/g, "").match(/^(\d{8})(?:-([1-9]))?(?:-(\d{10}))?\.([\w-]{86})$/);
     if (!m) return false;
     var auj = new Date(licMaintenant()), j = auj.getFullYear() * 10000 + (auj.getMonth() + 1) * 100 + auj.getDate();
     if (Number(m[1]) < j) return false;
     var cle = await crypto.subtle.importKey("jwk", LIC_CLE, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-    var ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, licOctets(m[2]), new TextEncoder().encode(licId() + "|" + m[1]));
-    if (ok) { LIC_OK = true; LIC_JUSQUA = m[1].slice(6) + "/" + m[1].slice(4, 6) + "/" + m[1].slice(0, 4); }
+    var ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, licOctets(m[4]), new TextEncoder().encode(licId() + "|" + m[1] + (m[2] ? "|" + m[2] : "") + (m[3] ? "|" + m[3] : "")));
+    if (Number(m[3] || 0) < (Number(licLire("gnc_serie")) || 0)) return false;
+    if (ok) { LIC_OK = true; LIC_DATE = m[1]; LIC_NB = Number(m[2] || 0); LIC_SERIE = Number(m[3] || 0); licGarder("gnc_serie", String(LIC_SERIE)); LIC_JUSQUA = m[1].slice(6) + "/" + m[1].slice(4, 6) + "/" + m[1].slice(0, 4); }
     return ok;
   } catch (e) { return false; }
 }
 // Gratuit seulement si le serveur a déjà confirmé la date sur cet appareil (données effacées : à refaire),
 // et pas plus de 30 ouvertures d'affilée sans nouvelle confirmation (l'horloge du téléphone ne suffit pas)
 var LIC_MAX_HORS_LIGNE = 30;
+// Formule achetée : nombre de classes autorisées pour l'impression et l'export (0 = illimité)
+var LIC_NB = 0, LIC_DATE = "", LIC_SERIE = 0;
+function licEleves(classe) {
+  try {
+    return JSON.parse(licLire("gnc_v10")).classesData[classe].eleves.map(function (e) {
+      return ((e.prenom || "") + " " + (e.nom || "")).normalize("NFD").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    }).filter(Boolean);
+  } catch (e) { return []; }
+}
+// Même classe : la moitié des élèves actuels, ou presque tous les élèves d'origine, sont reconnus
+function licMemeClasse(origine, actuels) {
+  if (origine.length === 0 || actuels.length === 0) return true;
+  var communs = actuels.filter(function (n) { return origine.indexOf(n) >= 0; }).length;
+  return communs >= actuels.length / 2 || communs >= origine.length * 0.8;
+}
+function licClasses(noms) {
+  // Essai gratuit en cours, ou formule illimitée : toutes les classes
+  if (!LIC_OK || !LIC_NB || (licMaintenant() < LIC_FIN && !licSansPreuve())) return true;
+  var cle = "gnc_cl_" + LIC_DATE + "_" + LIC_SERIE, pris = {};
+  try { pris = JSON.parse(licLire(cle)) || {}; } catch (e) {}
+  noms = noms.filter(function (c, i) { return c && noms.indexOf(c) === i; });
+  var changee = noms.filter(function (c) { return pris[c] && !licMemeClasse(pris[c], licEleves(c)); })[0];
+  if (changee) { alert("Les élèves de « " + changee + " » ne sont plus ceux de la classe enregistrée dans votre licence. " + LIC_CONTACT); return false; }
+  var neuves = noms.filter(function (c) { return !pris[c]; }), deja = Object.keys(pris);
+  if (neuves.length) {
+    if (deja.length + neuves.length > LIC_NB) {
+      alert("Votre formule permet " + LIC_NB + " classe(s) pour l'impression et l'export" + (deja.length ? " (déjà choisie(s) : " + deja.join(", ") + ")" : "") + ". " + LIC_CONTACT);
+      return false;
+    }
+    if (!window.confirm("Utiliser " + neuves.join(", ") + " dans votre formule de " + LIC_NB + " classe(s) ? Ce choix est définitif pour cette licence.")) return false;
+    neuves.forEach(function (c) { pris[c] = []; });
+  }
+  // La liste d'origine est fixée dès que la classe compte 10 élèves
+  noms.forEach(function (c) { var el = licEleves(c); if (!pris[c].length && el.length >= 10) pris[c] = el; });
+  licGarder(cle, JSON.stringify(pris));
+  return true;
+}
 function licSansPreuve() { return !licLire("gnc_net") || Number(licLire("gnc_hl")) > LIC_MAX_HORS_LIGNE; }
 licGarder("gnc_hl", String((Number(licLire("gnc_hl")) || 0) + 1));
+// Sauvegarde illisible hors de l'application (brouillage, pas un vrai chiffrement)
+function licBrouiller(o) { for (var i = 0; i < o.length; i++) o[i] ^= (i * 31 + 167 + (i >> 8)) & 255; return o; }
+function licSceller(texte) {
+  var o = licBrouiller(new TextEncoder().encode(texte)), t = "";
+  for (var i = 0; i < o.length; i += 8192) t += String.fromCharCode.apply(null, o.subarray(i, i + 8192));
+  return "SARAM1:" + btoa(t);
+}
+// Les anciennes sauvegardes, en clair, restent lisibles
+function licOuvrir(texte) {
+  if (String(texte).slice(0, 7) !== "SARAM1:") return texte;
+  return new TextDecoder().decode(licBrouiller(Uint8Array.from(atob(texte.slice(7)), function (c) { return c.charCodeAt(0); })));
+}
+// Listes CSV dans la sauvegarde : seulement pour les classes que le client peut exporter
+function licListe(classe) {
+  if (licExpiree()) return false;
+  if (!LIC_OK || !LIC_NB || (licMaintenant() < LIC_FIN && !licSansPreuve())) return true;
+  try { return !!JSON.parse(licLire("gnc_cl_" + LIC_DATE + "_" + LIC_SERIE))[classe]; } catch (e) { return false; }
+}
 function licExpiree() { return !LIC_OK && (licMaintenant() >= LIC_FIN || licSansPreuve()); }
 function licFenetre() {
   if (document.getElementById("lic")) return;
@@ -222,7 +278,7 @@ function licFenetre() {
   d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
   d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:380px;width:100%;text-align:center"><b style="font-size:16px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:13px"></p><p style="font-size:13px">Identifiant de cet appareil :<br><b style="font-size:20px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:70px"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;min-height:14px"></p><button type="button" id="lic-ok" style="padding:10px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button> <button type="button" id="lic-non" style="padding:10px 18px;border:0;border-radius:7px">Fermer</button></div>';
   document.body.appendChild(d);
-  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + "." : licMaintenant() < LIC_FIN && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit. " + LIC_CONTACT : licExpiree() ? "La période gratuite est terminée. L'impression, l'import, l'export et les téléchargements demandent un code. La sauvegarde reste gratuite. " + LIC_CONTACT : "Gratuit jusqu'au 31/01/2027. " + LIC_CONTACT;
+  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licMaintenant() < LIC_FIN && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit. " + LIC_CONTACT : licExpiree() ? "La période gratuite est terminée. L'impression, l'import, l'export et les téléchargements demandent un code. La sauvegarde reste gratuite. " + LIC_CONTACT : "Gratuit jusqu'au 31/01/2027. " + LIC_CONTACT;
   d.querySelector("#lic-non").onclick = function () { d.remove(); };
   d.querySelector("#lic-ok").onclick = async function () {
     var c = d.querySelector("#lic-code").value, ok = await licVerifier(c);
@@ -627,7 +683,7 @@ var SK = "gnc_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.58.2";
+var APP_VERSION = "2.61.0";
 var APP_BUILD = "26/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -3045,7 +3101,7 @@ function _lireSauvegarde() {
           texte = _context29.sent;
         case 22:
           try {
-            o = JSON.parse(texte);
+            o = JSON.parse(licOuvrir(texte));
           } catch (e) {}
           if (!(!o || o.app !== "saram-ecole" || !o.classes || !Object.values(o.classes).every(function (c) {
             return c && Array.isArray(c.eleves) && c.header;
@@ -4087,11 +4143,11 @@ function ExportDlg(_ref32) {
                     return champ(String(v || ""));
                   }).join(";");
                 });
-                fichiers.push(["Importable/Listes/".concat(propre(cl), ".csv"), new Blob(["﻿" + ["Matricule;Prénoms;Nom;Sexe"].concat(_toConsumableArray(l)).join("\r\n")], {
+                if (licListe(cl)) fichiers.push(["Importable/Listes/".concat(propre(cl), ".csv"), new Blob(["﻿" + ["Matricule;Prénoms;Nom;Sexe"].concat(_toConsumableArray(l)).join("\r\n")], {
                   type: "text/csv"
                 })]);
               });
-              fichiers.push(["Importable/sauvegarde ".concat(an, ".json"), new Blob([JSON.stringify({
+              fichiers.push(["Importable/sauvegarde ".concat(an, ".json"), new Blob([licSceller(JSON.stringify({
                 app: "saram-ecole",
                 docs: docsSauvegardes(cls),
                 format: 1,
@@ -4099,7 +4155,7 @@ function ExportDlg(_ref32) {
                 classes: Object.fromEntries(cls.map(function (c) {
                   return [c, classes[c]];
                 }))
-              })], {
+              }))], {
                 type: "application/json"
               })]);
             }
@@ -4132,7 +4188,7 @@ function ExportDlg(_ref32) {
       }, _callee2, null, [[1, 57], [11, 39, 42, 45]]);
     }));
     return function exporter() {
-      if ((fmts.pdf || fmts.xlsx) && licBloque()) return;
+      if ((fmts.pdf || fmts.xlsx) && (licBloque() || !licClasses(cls))) return;
       return _ref33.apply(this, arguments);
     };
   }();
@@ -8144,6 +8200,8 @@ function PDlg(_ref106) {
       if (licBloque()) return;
     SORTIE = f ? [] : null;
     var noms = synth ? [header.classe] : cible === "*" ? trierCl(Object.keys(classes)) : [cible];
+    var voulues = synth || cible === "*" ? Object.keys(classes).filter(function (c) { return c === header.classe || classes[c].eleves.some(function (e) { return (e.prenom || "").trim() || (e.nom || "").trim(); }); }) : noms;
+    if (!licClasses(voulues)) { SORTIE = null; return; }
     var tout = [];
     try {
       noms.forEach(function (cl) {
@@ -13700,7 +13758,7 @@ else return;garder();voir()});
 // Utilisé par la fenêtre « Imprimer / Exporter »
 window.DOCS={
 ouvrir:function(o,c){onglet=o;cl=c;init();document.body.appendChild(box);voir()},
-produire:function(o,H,v){cl=H.classe;init();var t=T[o],E=Object.assign({},H);E.annee=E.annee||"2026 - 2027";AN=parseInt(E.annee,10)||AN;if(!v)E.ep=E.ep||D.ecole;
+produire:function(o,H,v){if(!licClasses([H.classe]))return;cl=H.classe;init();var t=T[o],E=Object.assign({},H);E.annee=E.annee||"2026 - 2027";AN=parseInt(E.annee,10)||AN;if(!v)E.ep=E.ep||D.ecole;
 oPW("<div class='unepage'>"+bHdr(E)+bTit(o==="reg"?"RÈGLEMENT INTÉRIEUR DE LA CLASSE":t[1],E.annee)+t[2](v)+"</div>",t[3])}
 };
 })();
