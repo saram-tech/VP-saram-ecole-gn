@@ -273,6 +273,58 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .mo:has(.gn-lig) div{margin-bottom:4px!important;}
 .mo:has(.gn-lig) .pied .ab{min-height:0!important;padding-top:5px!important;padding-bottom:5px!important;font-size:11px!important;}
 }
+/* Menus « Plus » et « Menu » : grands et proportionnels à l'écran */
+.grp.barre>.grpc{font-size:clamp(17px,calc(12px + .6vw),22px)!important;width:max-content!important;min-width:min(18em,92vw)!important;max-width:94vw!important;max-height:72vh!important;max-height:72dvh!important;overflow-y:auto!important;box-sizing:border-box;}
+.grp.barre>.grpc button{font-size:1em!important;min-height:2.8em!important;height:auto!important;padding:.6em 1em!important;width:100%!important;text-align:left;white-space:normal;flex-shrink:0;}
+/* Connexion dynamique : tout suit la taille de l'écran */
+@media (orientation:landscape){
+html body .cnx{--u:min(.125vw,.2777vh);--u:min(.125vw,.2777dvh);grid-template-columns:minmax(0,1fr) calc(300*var(--u)) minmax(0,1fr);grid-template-rows:calc(50*var(--u)) minmax(0,1fr) auto;column-gap:calc(10*var(--u));padding:calc(6*var(--u));height:100vh;height:100dvh;min-height:0;overflow:auto;}
+html body .cnx .cnx-rep{grid-area:1/1;}
+html body .cnx .cnx-carte-g{grid-area:2/1;width:100%;height:100%;min-height:0;object-fit:contain;}
+html body .cnx .cnx-col{grid-area:1/2/4/3;align-self:center;}
+html body .cnx .cnx-legende{grid-area:1/3/4/4;align-self:start;}
+html body .cnx .cnx-photo{grid-area:1/3/4/4;align-self:end;min-height:0;}
+html body .cnx .cnx-col{max-width:none;}
+html body .cnx .cnx-rep div{font-size:calc(16*var(--u));}
+html body .cnx .cnx-rep p{font-size:calc(13.5*var(--u));}
+html body .cnx .cnx-legende,html body .cnx .cnx-regions,html body .cnx .cnx-legende b{font-size:calc(9*var(--u));}
+html body .cnx .cnx-legende small{font-size:calc(8*var(--u));}
+html body .cnx .cnx-legende{max-width:none;}
+html body .cnx .cnx-pref{position:static;grid-area:3/1;width:100%;max-width:none;padding:0;font-size:calc(9*var(--u));line-height:1.2;}
+html body .cnx .cnx-pref>b{font-size:calc(10*var(--u));}
+html body .cnx .cnx-photo{max-width:none;margin-bottom:calc(30*var(--u));height:calc(100% - 190*var(--u));}
+html body .cnx .cnx-mail{font-size:calc(12*var(--u));}
+html body:has(.cnx) #lic-flot{left:auto!important;top:auto!important;right:calc(8*var(--u, 1px))!important;bottom:4px!important;}
+html body .cnx .cnx-carte{padding:calc(4*var(--u)) calc(10*var(--u)) calc(6*var(--u));}
+html body .cnx .cnx-carte h1{font-size:calc(27*var(--u));line-height:1.15;margin:0;}
+html body .cnx .cnx-sous{font-size:calc(11*var(--u));margin:0 0 calc(2*var(--u));line-height:1.2;}
+html body .cnx .cnx-sous small{font-size:calc(10*var(--u));}
+html body .cnx .cnx-ch,html body .cnx .cnx-msg{font-size:calc(13*var(--u));margin-bottom:calc(3*var(--u));}
+html body .cnx .cnx-carte select,html body .cnx .cnx-carte input{height:calc(36*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-oeil{height:calc(34*var(--u));font-size:calc(17*var(--u));}
+html body .cnx .cnx-lien{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ok{height:calc(38*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-carte form>.cnx-non{height:calc(36*var(--u));font-size:calc(12*var(--u));}
+html body .cnx .cnx-ecole img{width:calc(30*var(--u));}
+html body .cnx .cnx-ecole b{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ecole span{font-size:calc(11*var(--u));}
+}
+@media (orientation:portrait) and (max-width:600px){
+html body .cnx{--u:.2564vw;}
+html body .cnx .cnx-carte{padding:calc(4*var(--u)) calc(10*var(--u)) calc(6*var(--u));}
+html body .cnx .cnx-carte h1{font-size:calc(27*var(--u));line-height:1.15;margin:0;}
+html body .cnx .cnx-sous{font-size:calc(11*var(--u));margin:0 0 calc(2*var(--u));line-height:1.2;}
+html body .cnx .cnx-sous small{font-size:calc(10*var(--u));}
+html body .cnx .cnx-ch,html body .cnx .cnx-msg{font-size:calc(13*var(--u));margin-bottom:calc(3*var(--u));}
+html body .cnx .cnx-carte select,html body .cnx .cnx-carte input{height:calc(36*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-oeil{height:calc(34*var(--u));font-size:calc(17*var(--u));}
+html body .cnx .cnx-lien{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ok{height:calc(38*var(--u));font-size:calc(16*var(--u));}
+html body .cnx .cnx-carte form>.cnx-non{height:calc(36*var(--u));font-size:calc(12*var(--u));}
+html body .cnx .cnx-ecole img{width:calc(30*var(--u));}
+html body .cnx .cnx-ecole b{font-size:calc(13*var(--u));}
+html body .cnx .cnx-ecole span{font-size:calc(11*var(--u));}
+}
 </style>
 </head>
 <body>
@@ -420,9 +472,24 @@ function licMemeClasse(origine, actuels) {
   var communs = actuels.filter(function (n) { return origine.indexOf(n) >= 0; }).length;
   return communs >= actuels.length / 2 || communs >= origine.length * 0.8;
 }
+function gnEnvoyer(t){if(!t)return;if(navigator.share)navigator.share({text:t})["catch"](function(){});else location.href="sms:?body="+encodeURIComponent(t);}
+// Formule 2 classes : même chargé(e) de classe, listes d'au moins 5 élèves
+function licDeux(noms,cle){
+  var d={};try{d=JSON.parse(licLire("gnc_v10")).classesData;}catch(e){}
+  var fixe=licLire(cle+"_m");
+  for(var i=0;i<noms.length;i++){
+    var c=noms[i],m="";try{m=String(d[c].sigs.droite.nom||"").normalize("NFD").replace(/[^a-zA-Z]/g,"").toLowerCase();}catch(e){}
+    if(!m){alert("Écrivez le nom du Chargé(e) de classe de « "+c+" ».");return false;}
+    if(licEleves(c).length<5){alert("Formule 2 classes : inscrivez au moins 5 élèves dans « "+c+" » avant d'imprimer.");return false;}
+    if(fixe&&m!==fixe){alert("La formule 2 classes est réservée à un seul Chargé(e) de classe. "+LIC_CONTACT);return false;}
+    fixe=m;
+  }
+  if(fixe)licGarder(cle+"_m",fixe);
+  return true;
+}
 function licClasses(noms) {
   // Essai gratuit en cours, ou formule illimitée : toutes les classes
-  if (!LIC_OK || !LIC_NB || (licMaintenant() < LIC_FIN && !licSansPreuve())) return true;
+  if (!LIC_OK || !LIC_NB) return true;
   var cle = "gnc_cl_" + LIC_DATE + "_" + LIC_SERIE, pris = {};
   try { pris = JSON.parse(licLire(cle)) || {}; } catch (e) {}
   noms = noms.filter(function (c, i) { return c && noms.indexOf(c) === i; });
@@ -437,8 +504,9 @@ function licClasses(noms) {
     if (!window.confirm("Utiliser " + neuves.join(", ") + " dans votre formule de " + LIC_NB + " classe(s) ? Ce choix est définitif pour cette licence.")) return false;
     neuves.forEach(function (c) { pris[c] = []; });
   }
-  // La liste d'origine est fixée dès que la classe compte 10 élèves
-  noms.forEach(function (c) { var el = licEleves(c); if (!pris[c].length && el.length >= 10) pris[c] = el; });
+  if (LIC_NB === 2 && !licDeux(noms, cle)) return false;
+  // La liste d'origine est fixée dès que la classe compte 10 élèves (5 en formule 2 classes)
+  noms.forEach(function (c) { var el = licEleves(c); if (!pris[c].length && el.length >= (LIC_NB === 2 ? 5 : 10)) pris[c] = el; });
   licGarder(cle, JSON.stringify(pris));
   return true;
 }
@@ -459,25 +527,54 @@ function licOuvrir(texte) {
 // Listes CSV dans la sauvegarde : seulement pour les classes que le client peut exporter
 function licListe(classe) {
   if (licExpiree()) return false;
-  if (!LIC_OK || !LIC_NB || (licMaintenant() < LIC_FIN && !licSansPreuve())) return true;
+  if (!LIC_OK || !LIC_NB) return true;
   try { return !!JSON.parse(licLire("gnc_cl_" + LIC_DATE + "_" + LIC_SERIE))[classe]; } catch (e) { return false; }
 }
-function licExpiree() { return !LIC_OK && (licMaintenant() >= LIC_FIN || licSansPreuve()); }
+// Offre gratuite : chaque année du 1er octobre au 15 janvier inclus
+function licOffre() { var d = new Date(licMaintenant()), m = d.getMonth() + 1; return m >= 10 || (m === 1 && d.getDate() <= 15); }
+function licExpiree() { return !LIC_OK && (!licOffre() || licSansPreuve()); }
+function licContacts() {
+  var z = document.createElement("div"), id = encodeURIComponent("Saram École GN, identifiant de mon appareil : " + licId());
+  z.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;font-size:13px";
+  z.innerHTML = '<div style="width:100%">Nous contacter : bahousmane611@gmail.com · 622 31 46 95<br>Word, Excel et PDF demandent un code.</div>' +
+    [["📧 Gmail", "mailto:bahousmane611@gmail.com?subject=Licence%20Saram&body=" + id], ["📞 Appeler", "tel:+224622314695"], ["💬 WhatsApp", "https://wa.me/224622314695?text=" + id]].map(function (b) {
+      return '<a href="' + b[1] + '" target="_blank" rel="noopener" style="padding:10px 12px;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700;text-decoration:none">' + b[0] + '</a>';
+    }).join("");
+  return z;
+}
+// Sans code : avertir avant chaque impression
+var LIC_AVERTI = false;
+function licAvis(suite) {
+  var d = document.createElement("div");
+  d.className = "np";
+  d.style.cssText = "position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
+  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:92vh;overflow:auto;text-align:center"><b>⚠️ Version sans code</b><p style="font-size:14px">Seule la <b>première page</b> sera imprimée. La suite du document sera <b>coupée</b>.</p><button type="button" data-a="oui" style="margin:4px;padding:10px 14px;border:0;border-radius:8px;background:#2d6a4f;color:#fff;font-weight:700">Imprimer 1 page</button><button type="button" data-a="non" style="margin:4px;padding:10px 14px;border:0;border-radius:8px;background:#eee">Annuler</button></div>';
+  d.firstChild.appendChild(licContacts());
+  d.querySelector("[data-a=non]").onclick = function () { d.remove(); };
+  d.querySelector("[data-a=oui]").onclick = function () { d.remove(); LIC_AVERTI = true; try { suite(); } finally { LIC_AVERTI = false; } };
+  document.body.appendChild(d);
+}
 function licFenetre() {
   if (document.getElementById("lic")) return;
   var d = document.createElement("div");
   d.id = "lic"; d.className = "np";
   d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
-  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:380px;width:100%;text-align:center"><b style="font-size:16px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:13px"></p><p style="font-size:13px">Identifiant de cet appareil :<br><b style="font-size:20px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:70px"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;min-height:14px"></p><button type="button" id="lic-ok" style="padding:10px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button> <button type="button" id="lic-non" style="padding:10px 18px;border:0;border-radius:7px">Fermer</button></div>';
+  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:380px;width:100%;text-align:center"><b style="font-size:16px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:13px"></p><p style="font-size:13px;text-align:left"><b>Sans code : une seule page par impression. Hors offre gratuite (1er octobre au 15 janvier) :</b> saisie, consultation et sauvegarde libres, sans aperçus ; impression avec la mention « VERSION GRATUITE ». Word, Excel, fichiers PDF, import et collage demandent un code.</p><p style="font-size:13px">Identifiant de cet appareil :<br><b style="font-size:20px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:70px"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;min-height:14px"></p><button type="button" id="lic-ok" style="padding:10px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button> <button type="button" id="lic-non" style="padding:10px 18px;border:0;border-radius:7px">Fermer</button></div>';
   document.body.appendChild(d);
-  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licMaintenant() < LIC_FIN && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit. " + LIC_CONTACT : licExpiree() ? "La période gratuite est terminée. L'impression, l'import, l'export et les téléchargements demandent un code. La sauvegarde reste gratuite. " + LIC_CONTACT : "Gratuit jusqu'au 31/01/2027. " + LIC_CONTACT;
+  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licOffre() && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit. " + LIC_CONTACT : licExpiree() ? "La période gratuite est terminée. L'import, l'export et les téléchargements demandent un code. " + LIC_CONTACT : "Gratuit jusqu'au 31/01/2027. " + LIC_CONTACT;
   d.querySelector("#lic-non").onclick = function () { d.remove(); };
+  var ev = document.createElement("button");
+  ev.type = "button"; ev.textContent = "Envoyer mon identifiant"; ev.style.cssText = "margin:6px;padding:9px 14px;border:0;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700";
+  ev.onclick = function () { gnEnvoyer("Saram École GN, identifiant de mon appareil : " + licId()); };
+  d.querySelector("#lic-ok").parentNode.appendChild(ev);
+  d.querySelector("#lic-ok").parentNode.appendChild(licContacts());
   d.querySelector("#lic-ok").onclick = async function () {
     var c = d.querySelector("#lic-code").value, ok = await licVerifier(c);
     if (ok) licGarder("gnc_lic", c);
     d.querySelector("#lic-msg").textContent = ok ? "✅ Activée jusqu'au " + LIC_JUSQUA : "Code non valable pour cet appareil, ou expiré.";
   };
 }
+function licExport() { if (LIC_OK) return false; licFenetre(); return true; }
 function licBloque() { if (!licExpiree()) return false; licFenetre(); return true; }
 licVerifier(licLire("gnc_lic"));
 // Import : les choix de fichiers sont arrêtés, sauf la restauration d'une sauvegarde
@@ -875,7 +972,7 @@ var SK = "gnc_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.40";
+var APP_VERSION = "2.61.49";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -2122,7 +2219,19 @@ var NOMS_FICHES = {
 function nomFiche(type, tri, classe, annee, vierge) {
   return [NOMS_FICHES[type] || "Fiche", ["saisie", "resultats", "synth"].includes(type) && "".concat(tri, " trimestre"), classe, String(annee || "").replace(/\s*-\s*/g, "-"), vierge && "vierge"].filter(Boolean).join(" - ").replace(/[\\/:*?"<>|]+/g, "-");
 }
+// Offre gratuite : impression autorisée avec la mention sur chaque page
 function pageImp(html, land) {
+  var p = pageImpBase(html, land);
+  if (LIC_OK) return p;
+  // Sans code : une seule page à l'impression
+  var une = "<style>@media print{html,body{height:" + (land ? "209mm" : "296mm") + "!important;overflow:hidden!important}}</style>";
+  p = p.replace("</head>", function () { return une + "</head>"; });
+  if (!licExpiree()) return p;
+  var m = '<div aria-hidden="true" style="position:fixed;left:0;right:0;top:42%;z-index:99999;transform:rotate(-30deg);text-align:center;font:900 54px Arial,sans-serif;color:rgba(180,20,30,.28);pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact">VERSION GRATUITE</div>';
+  var i = p.lastIndexOf("</body>");
+  return p.slice(0, i) + m + p.slice(i);
+}
+function pageImpBase(html, land) {
   html = html.replace(/>(\s*\d+)\.(\d+\s*)</g, ">$1,$2<");
   var css = "".concat(BPS, "html,body{margin:0;padding:0;}body{padding:0 8mm;box-sizing:border-box;font-family:").concat(POLICES[PRN.f], ";}body *{font-family:").concat(POLICES[PRN.f], "!important;}.serre th,.serre td{padding:2px 1px;}.cadre.dense table tr>td,.dense .cadre table tr>td{height:1.2em!important;padding-top:1px!important;padding-bottom:1px!important;line-height:1.1;}.dense div{margin-top:2px!important;margin-bottom:2px!important;}.nw tbody td{white-space:nowrap;}.nw th,.nw td{padding-left:1px!important;padding-right:1px!important;}.cadre{width:100%;}.cadre table tr:not(.lg)>td:not([style*=\"border\"]){height:1.3em!important;line-height:1.15;padding-top:.12em!important;padding-bottom:.12em!important;}.cadre table tr,.cadre table tr:not(.lg)>td{background:transparent!important;}.cadre table tr:not(.lg)>td:not([style*=\"border\"]),.cadre table tr>th:not([style*=\"border\"]){border:1px solid #000!important;}.cadre table tr.sep>td:not([style*=\"border\"]){border-top:3px solid #000!important;}.cadre>thead>tr>td,.cadre>tbody>tr>td,.cadre>tfoot>tr>td{border:none!important;padding:0!important;height:auto;}.cadre>thead>tr>td,.cadre>tfoot>tr>td{height:8mm!important;}");
   // margin:0 retire l'adresse, la date et les numéros ajoutés par le navigateur ; les marges sont dans .cadre
@@ -2140,7 +2249,11 @@ function oPW(html) {
     });
     return;
   }
-  if (licBloque()) return;
+  if (!LIC_OK && !LIC_AVERTI) {
+    var nomF = NOM_FICHE;
+    licAvis(function () { NOM_FICHE = nomF; oPW(html, land); });
+    return;
+  }
   var w = window.open("", "_blank", "width=1000,height=750");
   if (w && !w.closed) {
     w.document.write(pageImp(html, land));
@@ -2167,7 +2280,7 @@ function oPW(html) {
   document.body.appendChild(c);
 }
 function sauver(blob, nom, libre) {
-  if (!libre && licBloque()) return;
+  if (!libre && licExport()) return;
   var url = URL.createObjectURL(blob),
     a = document.createElement("a");
   a.href = url;
@@ -2762,7 +2875,7 @@ function versDocx(pages) {
   });
 }
 function dl(pages, fmtF, nom) {
-  if (licBloque()) return;
+  if (licExport()) return;
   if (fmtF === "doc") {
     versDocx(pages).then(function (b) {
       sauver(b, nom + ".docx");
@@ -3376,7 +3489,7 @@ function bSig(h, sg) {
   return "<div class=\"sigb\" style=\"margin-top:16px;break-inside:avoid;page-break-inside:avoid\"><div style=\"text-align:center;font-size:10pt;margin-bottom:18px\">Fait à <span style=\"display:inline-block;min-width:110px;border-bottom:1px dotted #555;text-align:center\">".concat(esc(h.ep) || "&nbsp;", "</span> le <span style=\"display:inline-block;min-width:85px;border-bottom:1px dotted #555;text-align:center\">").concat(h.vierge ? "……/……/………" : toDay(), "</span></div><div style=\"display:flex;justify-content:space-between;text-align:center;font-size:10pt;margin-bottom:36px\">").concat(["gauche", "centre", "droite"].map(function (p) {
     return "<div style=\"flex:1\"><b>".concat(canTit(sg[p].titre), "</b></div>");
   }).join(""), "</div><div style=\"display:flex;justify-content:space-between;text-align:center\">").concat(["gauche", "centre", "droite"].map(function (p) {
-    return "<div style=\"flex:1;padding:0 8px\">".concat(sg[p].nom ? "<div style=\"border-top:1px solid #444;padding-top:3px;font-weight:600\">".concat(sg[p].nom, "</div>") : "<div style=\"border-top:1px dotted #aaa;padding-top:3px;color:#555\">".concat(D, "</div>"), "</div>");
+    return "<div style=\"flex:1;padding:0 8px\">".concat(sg[p].nom ? "<div style=\"border-top:1px solid #444;padding-top:3px;font-weight:600;white-space:nowrap\">".concat(sg[p].nom, "</div>") : "<div style=\"border-top:1px dotted #aaa;padding-top:3px;color:#555\">".concat(D, "</div>"), "</div>");
   }).join(""), "</div></div>");
 }
 // Fiches de résultats : statistiques et signataires vont toujours ensemble, sur la même page
@@ -3669,7 +3782,7 @@ function pSynth(_ref20) {
   oPW("".concat(bHdrS(header), "<div style=\"text-align:center;margin:8px;font-weight:700;font-family:'Times New Roman',serif\">SYNTHÈSE DES RÉSULTATS DES ÉVALUATIONS<br>").concat(ann ? "FIN D'ANNÉE" : tri.toUpperCase() + " TRIMESTRE", "<br>Année Scolaire : ").concat(esc(header.annee), "</div><table style=\"font-size:8pt\"><thead><tr><th rowspan=\"2\">N°</th><th rowspan=\"2\">NIVEAUX</th><th rowspan=\"2\">G P</th>").concat(g("INSCRITS", 3)).concat(g("ONT COMPOSÉ", 3)).concat(g("N'ONT PAS COMPOSÉ", 3)).concat(g("ONT LA MOYENNE", 3)).concat(g("N'ONT PAS LA MOYENNE", 3)).concat(g("POURCENTAGE DES ADMIS(ES)", 2), "<th rowspan=\"2\">OBS.</th></tr><tr>").concat("<th>G</th><th>F</th><th>T</th>".repeat(5), "<th>T</th><th>F</th></tr></thead><tbody>").concat(rows, "<tr style=\"height:30px;font-weight:900\"><td colspan=\"2\">TOTAL</td>").concat(cells(T.gp, T), "</tr></tbody></table><div style=\"text-align:right;margin:16px 40px;font-size:10pt\">Fait à ").concat(esc(header.ep) || "…………", " le ").concat(header.vierge ? "……/……/………" : toDay(), "<br><br>", header.vierge ? sigMain("Le Directeur") : "<b>Le Directeur</b><br><br><br>M………………………………………", "</div>"), true);
 }
 function expXls(ranked, header, tri, mat) {
-  if (licBloque()) return;
+  if (licExport()) return;
   var tab = "\t",
     nl = "\n";
   var s = "".concat(header.mepu).concat(tab, "IRE: ").concat(header.ire).concat(tab, "DSEE: ").concat(header.dsee).concat(tab).concat(tab, "RÉPUBLIQUE DE GUINÉE").concat(tab).concat(DV).concat(nl, "EP: ").concat(header.ep).concat(tab, "CLASSE: ").concat(header.classe).concat(nl, "RÉSULTATS DU ").concat(tri.toUpperCase(), " TRIMESTRE").concat(nl, "ANNÉE: ").concat(header.annee).concat(nl).concat(nl);
@@ -3983,7 +4096,8 @@ function SigBlk(_ref29) {
       style: {
         borderTop: "1px solid #444",
         paddingTop: 3,
-        fontSize: 11,
+        fontSize: "clamp(8px,2.6vw,11px)",
+        whiteSpace: "nowrap",
         fontWeight: 600
       }
     }, sigs[p].nom) : /*#__PURE__*/React.createElement("div", {
@@ -4387,7 +4501,7 @@ function ExportDlg(_ref32) {
       }, _callee2, null, [[1, 57], [11, 39, 42, 45]]);
     }));
     return function exporter() {
-      if ((fmts.pdf || fmts.xlsx) && (licBloque() || !licClasses(cls))) return;
+      if (licExport() || ((fmts.pdf || fmts.xlsx) && !licClasses(cls))) return;
       return _ref33.apply(this, arguments);
     };
   }();
@@ -4716,7 +4830,7 @@ function pCahier(_ref43) {
         var _ref45 = _slicedToArray(_ref44, 2),
           m = _ref45[1];
         return "<td>".concat(!e ? "" : t ? virg(esc((_e$notes$t = e.notes[t]) === null || _e$notes$t === void 0 ? void 0 : _e$notes$t[m])) : annMat(e, m), "</td>");
-      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td><td>").concat(q ? q.rang : "", "</td><td>").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "</tr>");
+      }).join(""), "<td>").concat(t && r ? V(r.c[t].total) : "", "</td>").concat(k === 0 ? "<td rowspan=\"4\"><b>".concat(r ? V(r.c.moyAnn) : "", "</b></td>") : "", "<td>").concat(q ? q.rang : "", "</td><td>").concat(q && q.c[t].moy !== null ? gObs(q.c[t].moy) : "", "</td>", "</tr>");
     }).join("") + "</tbody>";
   };
   var v = thM;
@@ -4724,7 +4838,7 @@ function pCahier(_ref43) {
     var _ref47 = _slicedToArray(_ref46, 1),
       x = _ref47[0];
     return v(x);
-  }).join("")).concat(v("TOTAL GÉNÉRAL")).concat(v("RANG"), "<th>OBS.</th>").concat(v("MOYENNES ANNUELLES"), "</tr></thead>");
+  }).join("")).concat(v("TOTAL GÉNÉRAL")).concat(v("MOYENNES ANNUELLES")).concat(v("RANG"), "<th>OBS.</th></tr></thead>");
   var pages = [];
   var par = PRN.t >= 16 ? 3 : PRN.t >= 13 ? 4 : 5; // élèves par page selon la taille de police
   var _loop = function _loop(i) {
@@ -5243,7 +5357,7 @@ function Groupe(_ref57) {
   return /*#__PURE__*/React.createElement("details", {
     ref: d,
     onToggle: placer,
-    className: "grp np"
+    className: fermer ? "grp np barre" : "grp np"
   }, /*#__PURE__*/React.createElement("summary", {
     className: "ab",
     style: {
@@ -7888,7 +8002,7 @@ function FormInscription(_ref95) {
     return /*#__PURE__*/React.createElement("label", {
       key: k
     }, l, /*#__PURE__*/React.createElement("input", {
-      style: st,
+      style: st, "data-p": k,
       type: type,
       autoCapitalize: k === "nom" || k === "matricule" ? "characters" : k === "prenom" ? "words" : undefined,
       value: f[k],
@@ -7905,6 +8019,8 @@ function FormInscription(_ref95) {
     }))) {
       setF(vide);
       setErr("");
+      var z = document.querySelector("[data-p=prenom]");
+      if (z) { z.focus(); z.scrollIntoView({ block: "center" }); }
     }
   };
   return /*#__PURE__*/React.createElement("div", {
@@ -8406,7 +8522,7 @@ function PDlg(_ref106) {
     occupe = _useState86[0],
     setOccupe = _useState86[1];
   var go = function go(f) {
-      if (licBloque()) return;
+      if (f && f !== "apercu" && licExport()) return;
     SORTIE = f ? [] : null;
     var noms = synth ? [header.classe] : cible === "*" ? trierCl(Object.keys(classes)) : [cible];
     var voulues = synth || cible === "*" ? Object.keys(classes).filter(function (c) { return c === header.classe || classes[c].eleves.some(function (e) { return (e.prenom || "").trim() || (e.nom || "").trim(); }); }) : noms;
@@ -8639,7 +8755,7 @@ function PDlg(_ref106) {
     id: "d_prog",
     l: "📈 Avancement du programme"
   }].map(function (o) {
-    return React.createElement("div",{key:o.id,className:"gn-lig",style:{display:"flex",flexDirection:"row-reverse",alignItems:"center",justifyContent:"space-between",gap:8}},React.createElement("button",{type:"button",title:"Aperçu","aria-label":"Aperçu : "+o.l,onClick:function(){setApId(o.id);setType(o.id);},style:{flex:"0 0 auto",width:34,height:28,padding:0,border:"1px solid #2d6a4f",borderRadius:6,background:"#eef6f1",cursor:"pointer",fontSize:15}},"👁"), /*#__PURE__*/React.createElement("label", {
+    return React.createElement("div",{key:o.id,className:"gn-lig",style:{display:"flex",flexDirection:"row-reverse",alignItems:"center",justifyContent:"space-between",gap:8}},React.createElement("button",{type:"button",title:"Aperçu","aria-label":"Aperçu : "+o.l,onClick:function(){if(licExpiree()){licFenetre();return;}setApId(o.id);setType(o.id);},style:{flex:"0 0 auto",width:34,height:28,padding:0,border:"1px solid #2d6a4f",borderRadius:6,background:"#eef6f1",cursor:"pointer",fontSize:15}},"👁"), /*#__PURE__*/React.createElement("label", {
       key: o.id,
       style: {
         display: "flex",
@@ -11573,7 +11689,13 @@ function App() {
               return fetchRemoteVersion();
             case 4:
               v = _context12.sent;
-              if (!stop && v && vGt(v, APP_VERSION)) setNewVer(v);
+              if (!stop && v && vGt(v, APP_VERSION)) {
+                setNewVer(v);
+                var depuis = Number(localStorage.getItem("gnc_maj_t")) || Date.now();
+                localStorage.setItem("gnc_maj_t", String(depuis));
+                if (Date.now() - depuis >= 86400000 && !sessionStorage.getItem("gnc_maj_essai")) { sessionStorage.setItem("gnc_maj_essai", "1"); applyUpdate(); }
+                else if (Date.now() - Number(sessionStorage.getItem("gnc_maj_dit") || 0) >= 3600000) { sessionStorage.setItem("gnc_maj_dit", String(Date.now())); annonce("Nouvelle version " + v + " disponible : faites la mise à jour."); }
+              } else if (v) localStorage.removeItem("gnc_maj_t");
             case 6:
             case "end":
               return _context12.stop();
@@ -11604,13 +11726,13 @@ function App() {
   useEffect(function () {
     if (session) sessionStorage.setItem("gnc_sess", JSON.stringify(session));else sessionStorage.removeItem("gnc_sess");
   }, [session]);
-  // Verrouillage après une heure d'inactivité
+  // Verrouillage après 2 minutes d'inactivité
   useEffect(function () {
     if (!session) {
       sessionStorage.removeItem("gnc_act");
       return;
     }
-    var DELAI = 60 * 60 * 1000,
+    var DELAI = 2 * 60 * 1000,
       noter = function noter() {
         return sessionStorage.setItem("gnc_act", String(Date.now()));
       };
@@ -11636,7 +11758,7 @@ function App() {
       if (trop()) verrouiller();
     };
     if (!sessionStorage.getItem("gnc_act")) noter();else controle();
-    var ev = ["pointerdown", "keydown", "wheel", "touchstart", "touchmove"];
+    var ev = ["input", "pointerdown", "keydown", "wheel", "touchstart", "touchmove"];
     ev.forEach(function (e) {
       return window.addEventListener(e, activite, {
         capture: true,
@@ -11644,7 +11766,7 @@ function App() {
       });
     });
     document.addEventListener("visibilitychange", controle);
-    var iv = setInterval(controle, 15000);
+    var iv = setInterval(controle, 5000);
     return function () {
       clearInterval(iv);
       ev.forEach(function (e) {
