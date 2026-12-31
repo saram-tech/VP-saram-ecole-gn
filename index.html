@@ -229,9 +229,8 @@ div:has(>.gn-lig){display:grid!important;grid-template-columns:1fr 1fr;column-ga
 .cnx[data-m="c"] .cnx-legende{grid-area:1/3/3/4;font-size:11px;align-self:center;}
 .cnx[data-m="c"] .cnx-photo{grid-area:3/3;height:220px;}
 .cnx[data-m="c"] .cnx-pref{grid-area:3/1/4/3;}
-body:has(.cnx) #lic-flot{left:auto!important;top:auto!important;right:6px!important;bottom:4px!important;}
+body:has(.cnx) #lic-flot{min-height:0!important;left:auto!important;top:auto!important;right:6px!important;bottom:4px!important;}
 body:has(.cnx[data-m="p"]) #lic-flot{left:6px!important;right:auto!important;top:6px!important;bottom:auto!important;width:30px;height:30px;padding:0!important;font-size:0!important;}
-body:has(.cnx[data-m="p"]) #lic-flot::before{content:"🔑";font-size:15px;}
 </style>
 </head>
 <body>
@@ -442,10 +441,10 @@ function licOffre() { var d = new Date(licMaintenant()), m = d.getMonth() + 1; r
 function licExpiree() { return !LIC_OK && (!licOffre() || licSansPreuve()); }
 function licContacts() {
   var z = document.createElement("div"), id = encodeURIComponent("Saram École GN, identifiant de mon appareil : " + licId());
-  z.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0;font-size:12px";
+  z.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0;font-size:18px;line-height:1.6;overflow-wrap:anywhere";
   z.innerHTML = '<div style="width:100%">Nous contacter :<br><b>bahousmane611@gmail.com</b><br><b>+224 622 31 46 95</b></div>' +
     [["📧 Gmail", "mailto:bahousmane611@gmail.com?subject=Licence%20Saram&body=" + id], ["📞 Appeler", "tel:+224622314695"], ["💬 WhatsApp", "https://wa.me/224622314695?text=" + id]].map(function (b) {
-      return '<a href="' + b[1] + '" target="_blank" rel="noopener" style="padding:7px 10px;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700;text-decoration:none">' + b[0] + '</a>';
+      return '<a href="' + b[1] + '" target="_blank" rel="noopener" style="flex:1 1 130px;min-height:52px;padding:12px 16px;border:0;border-radius:10px;font-size:18px;font-weight:700;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1a3a2a;color:#fff;text-decoration:none">' + b[0] + '</a>';
     }).join("");
   return z;
 }
@@ -455,7 +454,7 @@ function licAvis(suite) {
   var d = document.createElement("div");
   d.className = "np";
   d.style.cssText = "position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
-  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:18px;max-width:380px;width:100%;max-height:92vh;overflow:auto;text-align:center"><b>⚠️ Version sans code</b><p style="font-size:14px">Seule la <b>première page</b> sera imprimée. La suite du document sera <b>coupée</b>.</p><button type="button" data-a="oui" style="margin:4px;padding:10px 14px;border:0;border-radius:8px;background:#2d6a4f;color:#fff;font-weight:700">Imprimer 1 page</button><button type="button" data-a="non" style="margin:4px;padding:10px 14px;border:0;border-radius:8px;background:#eee">Annuler</button></div>';
+  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:20px;font-size:20px;line-height:1.5;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center"><b>⚠️ Version sans code</b><p>Seule la <b>première page</b> sera imprimée. La suite du document sera <b>coupée</b>.</p><button type="button" data-a="oui" style="margin:6px;min-height:52px;padding:12px 16px;border:0;border-radius:10px;font-size:18px;font-weight:700;background:#2d6a4f;color:#fff;font-weight:700">Imprimer 1 page</button><button type="button" data-a="non" style="margin:6px;min-height:52px;padding:12px 16px;border:0;border-radius:10px;font-size:18px;font-weight:700;background:#eee">Annuler</button></div>';
   d.firstChild.appendChild(licContacts());
   d.querySelector("[data-a=non]").onclick = function () { d.remove(); };
   d.querySelector("[data-a=oui]").onclick = function () { d.remove(); LIC_AVERTI = true; try { suite(); } finally { LIC_AVERTI = false; } };
@@ -466,25 +465,44 @@ function licTableau() {
   var c = ' style="border:1px solid #999;padding:2px 5px;', g = c + 'text-align:left"', dr = c + 'text-align:right;white-space:nowrap"';
   var an = "01/10/26<br>au 30/09/27";
   var lignes = [["Essai gratuit", "01/10/26<br>au 15/01/27", "0 GNF"], ["1 classe", an, "50 000 GNF"], ["2 classes (multigrade)", an, "80 000 GNF"], ["Jusqu'à 6 classes", an, "200 000 GNF"], ["Illimité", an, "350 000 GNF"]];
-  return '<table style="width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px"><caption style="font-weight:700;padding:0 0 4px">Année scolaire 2026-2027 (12 mois)</caption><thead><tr style="background:#1a3a2a;color:#fff"><th scope="col"' + g + '>Offre</th><th scope="col"' + g + '>Période</th><th scope="col"' + dr + '>Prix par appareil</th></tr></thead><tbody>' +
+  return '<table style="width:100%;border-collapse:collapse;font-size:1em;margin:0 0 .5em"><caption style="font-weight:700;padding:0 0 4px">Année scolaire 2026-2027 (12 mois)</caption><thead><tr style="background:#1a3a2a;color:#fff"><th scope="col"' + g + '>Offre</th><th scope="col"' + g + '>Période</th><th scope="col"' + dr + '>Prix par appareil</th></tr></thead><tbody>' +
     lignes.map(function (l) { return "<tr><td" + c + 'text-align:left;white-space:nowrap"' + ">" + l[0] + "</td><td" + g + ">" + l[1] + "</td><td" + dr + ">" + l[2] + "</td></tr>"; }).join("") +
-    '</tbody></table><p style="font-size:11px;margin:0">Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l\'identifiant de votre appareil.</p>';
+    '</tbody></table><p style="font-size:1em;margin:0">Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l\'identifiant de votre appareil.</p>';
 }
 function licFenetre() {
   if (document.getElementById("lic")) return;
   var d = document.createElement("div");
   d.id = "lic"; d.className = "np";
-  d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
-  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;position:relative;padding:12px 14px;max-width:380px;width:100%;max-height:92vh;overflow:auto;text-align:center"><button type="button" id="lic-non" style="position:absolute;top:8px;right:8px;padding:5px 10px;border:0;border-radius:7px;background:#eee;color:#111;font-weight:700">Fermer</button><b style="display:block;font-size:15px;text-align:left;padding-right:70px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:12px;margin:10px 0 6px"></p><div id="lic-tab"></div><p style="font-size:11px;text-align:left;margin:6px 0"><b>Sans code : une seule page par impression. Hors offre gratuite (1er octobre au 15 janvier) :</b> saisie, consultation et sauvegarde libres, sans aperçus ; impression avec la mention « VERSION GRATUITE ». Word, Excel, fichiers PDF, import et collage demandent un code.</p><p style="font-size:12px;margin:6px 0">Identifiant de cet appareil : <b style="font-size:16px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:34px;resize:none"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;margin:2px 0"></p><button type="button" id="lic-ok" style="padding:8px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button></div>';
+  d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:6px;font-family:Arial,sans-serif";
+  d.innerHTML = '<div id="lic-boite" style="background:#fff;color:#111;border-radius:12px;box-sizing:border-box;padding:.7em;width:100%;max-height:100%;overflow:auto;text-align:center;line-height:1.3"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5em"><b style="font-size:1.2em;text-align:left">🔑 Licence Saram École GN</b><button type="button" id="lic-non" style="padding:.55em .8em;border:0;border-radius:8px;font-size:1em;font-weight:700;background:#e4e4e4;color:#111">Fermer</button></div><p id="lic-etat" style="font-weight:700;margin:.4em 0"></p><div style="display:flex;flex-wrap:wrap;gap:0 1.2em;align-items:flex-start"><div id="lic-tab" style="flex:1 1 0;min-width:0"></div><div id="lic-droite" style="flex:1 1 0;min-width:0"><p id="lic-long" style="text-align:left;margin:.5em 0"><b>Sans code : une seule page par impression. Hors offre gratuite (1er octobre au 15 janvier) :</b> saisie, consultation et sauvegarde libres, sans aperçus ; impression avec la mention « VERSION GRATUITE ». Word, Excel, fichiers PDF, import et collage demandent un code.</p><p id="lic-court" style="text-align:left;margin:.4em 0;display:none"><b>Sans code : 1 seule page par impression.</b><br>Gratuit du 1er octobre au 15 janvier. Ensuite, sans code&nbsp;:<br>• saisie et sauvegarde libres, sans aperçus ;<br>• impression marquée « VERSION GRATUITE » ;<br>• Word, Excel, PDF, import, collage : code obligatoire.</p><p style="margin:.4em 0">Identifiant de cet appareil : <b style="font-size:1.3em;letter-spacing:2px;user-select:all;white-space:nowrap">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:2.6em;resize:none;font-size:1em;padding:.4em;border:2px solid #555;border-radius:8px"></textarea><p id="lic-msg" role="status" style="font-weight:700;color:#b3261e;margin:.1em 0"></p><div style="display:flex;flex-wrap:wrap;gap:.4em;justify-content:center"><button type="button" id="lic-ok" style="padding:.55em .8em;border:0;border-radius:8px;font-size:1em;font-weight:700;background:#1a3a2a;color:#fff">Activer</button></div></div></div></div>';
   document.body.appendChild(d);
   d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licOffre() && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit." : licExpiree() ? "La période gratuite est terminée. L'import, l'export et les téléchargements demandent un code." : "L'essai gratuit est en cours.";
   if (!LIC_OK) d.querySelector("#lic-tab").innerHTML = licTableau();
   d.querySelector("#lic-non").onclick = function () { d.remove(); };
   var ev = document.createElement("button");
-  ev.type = "button"; ev.textContent = "Envoyer mon identifiant"; ev.style.cssText = "margin:0 0 0 6px;padding:8px 14px;border:0;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700";
+  ev.type = "button"; ev.textContent = "Envoyer mon identifiant"; ev.style.cssText = "padding:.55em .8em;border:0;border-radius:8px;font-size:1em;font-weight:700;background:#1a3a2a;color:#fff";
   ev.onclick = function () { gnEnvoyer("Saram École GN, identifiant de mon appareil : " + licId()); };
   d.querySelector("#lic-ok").parentNode.appendChild(ev);
-  d.querySelector("#lic-ok").parentNode.appendChild(licContacts());
+  var zc = licContacts(), boite = d.querySelector("#lic-boite");
+  zc.style.cssText = "display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin:.5em 0 0;overflow-wrap:anywhere";
+  zc.querySelectorAll("a").forEach(function (l) { l.style.cssText += ";flex:1;padding:.55em .4em;min-height:0;font-size:1em"; });
+  d.querySelector("#lic-droite").appendChild(zc);
+  // Plus grande police qui tient à l'écran sans défiler (deux colonnes sur écran large)
+  var ajuster = function () {
+    if (!d.isConnected) return window.removeEventListener("resize", ajuster);
+    var large = window.innerWidth >= 700 && window.innerWidth > window.innerHeight;
+    boite.style.maxWidth = large ? "1100px" : "600px";
+    ["#lic-tab", "#lic-droite"].forEach(function (q) { d.querySelector(q).style.flexBasis = large ? "0" : "100%"; });
+    d.querySelector("#lic-long").style.display = large ? "" : "none";
+    d.querySelector("#lic-court").style.display = large ? "none" : "";
+    zc.firstChild.style.display = large ? "" : "none";
+    d.style.padding = large ? "6px" : "3px";
+    boite.style.padding = large ? ".7em" : "8px";
+    var t = 22;
+    do { boite.style.fontSize = t + "px"; t -= .5; } while (t >= 11 && (boite.scrollHeight > boite.clientHeight || boite.scrollWidth > boite.clientWidth));
+  };
+  window.addEventListener("resize", ajuster);
+  setTimeout(ajuster, 0);
   d.querySelector("#lic-ok").onclick = async function () {
     var c = d.querySelector("#lic-code").value, ok = await licVerifier(c);
     if (ok) licGarder("gnc_lic", c);
@@ -507,7 +525,7 @@ window.addEventListener("afterprint", function () { document.body.style.display 
 document.addEventListener("DOMContentLoaded", function () {
   var b = document.createElement("button");
   b.type = "button"; b.id = "lic-flot"; b.title = "Licence"; b.className = "np"; b.textContent = "🔑 Licence";
-  b.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:900;padding:6px 10px;border:0;border-radius:14px;background:#6a4a8a;color:#fff;font-size:11px";
+  b.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:900;min-height:48px;padding:10px 16px;border:0;border-radius:24px;background:#6a4a8a;color:#fff;font-size:17px;font-weight:700";
   b.onclick = licFenetre;
   document.body.appendChild(b);
 });
@@ -889,7 +907,7 @@ var SK = "gnc_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.60";
+var APP_VERSION = "2.61.64";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -13818,6 +13836,38 @@ st.textContent=".cnx[data-m=p]{padding-bottom:calc(84px + env(safe-area-inset-bo
 document.head.appendChild(st);
 document.addEventListener("scroll",function(e){var c=e.target;if(c&&c.classList&&c.classList.contains("cnx"))document.body.classList.toggle("cnx-defile",c.scrollTop>20);},true);
 })();
+</script>
+<script>/* Connexion : le bouton Licence se place dans un espace libre, à 16 px au moins des bords (la page ne bouge pas) */
+(function(){var M=16,G=6;
+function obstacles(c){var o=[];
+function add(r){if(r.width>0&&r.height>0)o.push([r.left,r.top,r.right,r.bottom]);}
+var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),n,g=document.createRange();
+while((n=w.nextNode())){if(!n.nodeValue.trim())continue;g.selectNodeContents(n);[].forEach.call(g.getClientRects(),add);}
+c.querySelectorAll("input,select,button,.cnx-carte,.cnx-legende i").forEach(function(e){add(e.getBoundingClientRect());});
+c.querySelectorAll("img").forEach(function(i){var r=i.getBoundingClientRect();if(!r.width||!i.naturalWidth)return;
+var st=getComputedStyle(i),L=r.left,T=r.top,W=r.width,H=r.height;
+if(st.objectFit==="contain"){var k=Math.min(W/i.naturalWidth,H/i.naturalHeight),w2=i.naturalWidth*k,h2=i.naturalHeight*k;
+L+=(W-w2)/2;T+=/100%$/.test(st.objectPosition)?H-h2:(H-h2)/2;W=w2;H=h2;}
+add({left:L,top:T,right:L+W,bottom:T+H,width:W,height:H});});
+return o;}
+function chercher(o,w,h){var W=document.documentElement.clientWidth,H=innerHeight,xs=[W-M-w,M],x,y,i;
+for(x=W-M-w-20;x>M;x-=20)xs.push(x);
+for(i=0;i<xs.length;i++){x=xs[i];for(y=H-M-h;y>=M;y-=6){
+if(!o.some(function(r){return x<r[2]+G&&x+w>r[0]-G&&y<r[3]+G&&y+h>r[1]-G;}))return [x,y];}}
+return null;}
+function poser(b,p){for(var k in p)b.style.setProperty(k,p[k],"important");}
+function placer(){var b=document.getElementById("lic-flot"),c=document.querySelector("main.cnx");if(!b)return;
+if(b.dataset.base===undefined)b.dataset.base=b.style.cssText;
+if(!c){if(b.dataset.place){b.style.cssText=b.dataset.base;b.textContent="🔑 Licence";delete b.dataset.place;}return;}
+var o=obstacles(c),H=innerHeight,petit=H<=600||c.dataset.m==="p",p=null,w,h;
+b.dataset.place="1";
+if(!petit){b.textContent="🔑 Licence";poser(b,{width:"auto",height:"34px","min-height":"0",padding:"0 14px","font-size":"13px",right:"auto",bottom:"auto","white-space":"nowrap"});
+w=b.offsetWidth;h=34;p=chercher(o,w,h);}
+if(!p){w=h=30;b.textContent="🔑";poser(b,{width:"30px",height:"30px","min-height":"0",padding:"0","font-size":"15px",right:"auto",bottom:"auto"});p=chercher(o,w,h)||[M,M];}
+poser(b,{left:p[0]+"px",top:p[1]+"px"});}
+var t=0;function plus(){clearTimeout(t);t=setTimeout(placer,120);}
+addEventListener("resize",plus);addEventListener("load",plus);document.addEventListener("scroll",plus,true);
+setInterval(placer,700);})();
 </script>
 </body>
 </html>
