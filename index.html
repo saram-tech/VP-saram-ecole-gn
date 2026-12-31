@@ -293,9 +293,9 @@ var _React = React,
   useEffect = _React.useEffect,
   useRef = _React.useRef;
 
-// ═══ LICENCE : gratuit jusqu'au 31/01/2027, puis code d'activation par appareil ═══
+// ═══ LICENCE : gratuit jusqu'au 15/01/2027, puis code d'activation par appareil ═══
 var LIC_FIN = new Date(2027, 1, 1).getTime(), LIC_CLE = {"kty":"EC","crv":"P-256","x":"_jNQuUHPzKPVbf22tZ3jFVwtD-uurreaSCJQBpsf98M","y":"uZ0Buk_TQwlsH3QkNuIm9QdPSDoKJ9UIoIIrK9ezx9M"}, LIC_OK = false, LIC_JUSQUA = "";
-var LIC_CONTACT = "Prix par appareil jusqu'au 30/09/2027 : 1 classe 50 000 GNF, jusqu'à 6 classes 200 000 GNF, illimité 350 000 GNF. Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l'identifiant de votre appareil.";
+var LIC_CONTACT = "Prix par appareil jusqu'au 30/09/2027 : 1 classe 50 000 GNF, 2 classes (multigrade) 80 000 GNF, jusqu'à 6 classes 200 000 GNF, illimité 350 000 GNF. Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l'identifiant de votre appareil.";
 function licLire(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
 function licGarder(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function licId() {
@@ -442,10 +442,10 @@ function licOffre() { var d = new Date(licMaintenant()), m = d.getMonth() + 1; r
 function licExpiree() { return !LIC_OK && (!licOffre() || licSansPreuve()); }
 function licContacts() {
   var z = document.createElement("div"), id = encodeURIComponent("Saram École GN, identifiant de mon appareil : " + licId());
-  z.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;font-size:13px";
-  z.innerHTML = '<div style="width:100%">Nous contacter : bahousmane611@gmail.com · 622 31 46 95<br>Word, Excel et PDF demandent un code.</div>' +
+  z.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0;font-size:12px";
+  z.innerHTML = '<div style="width:100%">Nous contacter :<br><b>bahousmane611@gmail.com</b><br><b>+224 622 31 46 95</b></div>' +
     [["📧 Gmail", "mailto:bahousmane611@gmail.com?subject=Licence%20Saram&body=" + id], ["📞 Appeler", "tel:+224622314695"], ["💬 WhatsApp", "https://wa.me/224622314695?text=" + id]].map(function (b) {
-      return '<a href="' + b[1] + '" target="_blank" rel="noopener" style="padding:10px 12px;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700;text-decoration:none">' + b[0] + '</a>';
+      return '<a href="' + b[1] + '" target="_blank" rel="noopener" style="padding:7px 10px;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700;text-decoration:none">' + b[0] + '</a>';
     }).join("");
   return z;
 }
@@ -461,17 +461,27 @@ function licAvis(suite) {
   d.querySelector("[data-a=oui]").onclick = function () { d.remove(); LIC_AVERTI = true; try { suite(); } finally { LIC_AVERTI = false; } };
   document.body.appendChild(d);
 }
+// Tableau des offres affiché dans la fenêtre Licence
+function licTableau() {
+  var c = ' style="border:1px solid #999;padding:2px 5px;', g = c + 'text-align:left"', dr = c + 'text-align:right;white-space:nowrap"';
+  var an = "01/10/26<br>au 30/09/27";
+  var lignes = [["Essai gratuit", "01/10/26<br>au 15/01/27", "0 GNF"], ["1 classe", an, "50 000 GNF"], ["2 classes (multigrade)", an, "80 000 GNF"], ["Jusqu'à 6 classes", an, "200 000 GNF"], ["Illimité", an, "350 000 GNF"]];
+  return '<table style="width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px"><caption style="font-weight:700;padding:0 0 4px">Année scolaire 2026-2027 (12 mois)</caption><thead><tr style="background:#1a3a2a;color:#fff"><th scope="col"' + g + '>Offre</th><th scope="col"' + g + '>Période</th><th scope="col"' + dr + '>Prix par appareil</th></tr></thead><tbody>' +
+    lignes.map(function (l) { return "<tr><td" + c + 'text-align:left;white-space:nowrap"' + ">" + l[0] + "</td><td" + g + ">" + l[1] + "</td><td" + dr + ">" + l[2] + "</td></tr>"; }).join("") +
+    '</tbody></table><p style="font-size:11px;margin:0">Paiement par Orange Money au 622 31 46 95, puis envoyez par WhatsApp la référence du paiement et l\'identifiant de votre appareil.</p>';
+}
 function licFenetre() {
   if (document.getElementById("lic")) return;
   var d = document.createElement("div");
   d.id = "lic"; d.className = "np";
   d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Arial,sans-serif";
-  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:380px;width:100%;text-align:center"><b style="font-size:16px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:13px"></p><p style="font-size:13px;text-align:left"><b>Sans code : une seule page par impression. Hors offre gratuite (1er octobre au 15 janvier) :</b> saisie, consultation et sauvegarde libres, sans aperçus ; impression avec la mention « VERSION GRATUITE ». Word, Excel, fichiers PDF, import et collage demandent un code.</p><p style="font-size:13px">Identifiant de cet appareil :<br><b style="font-size:20px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:70px"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;min-height:14px"></p><button type="button" id="lic-ok" style="padding:10px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button> <button type="button" id="lic-non" style="padding:10px 18px;border:0;border-radius:7px">Fermer</button></div>';
+  d.innerHTML = '<div style="background:#fff;color:#111;border-radius:12px;position:relative;padding:12px 14px;max-width:380px;width:100%;max-height:92vh;overflow:auto;text-align:center"><button type="button" id="lic-non" style="position:absolute;top:8px;right:8px;padding:5px 10px;border:0;border-radius:7px;background:#eee;color:#111;font-weight:700">Fermer</button><b style="display:block;font-size:15px;text-align:left;padding-right:70px">🔑 Licence Saram École GN</b><p id="lic-etat" style="font-size:12px;margin:10px 0 6px"></p><div id="lic-tab"></div><p style="font-size:11px;text-align:left;margin:6px 0"><b>Sans code : une seule page par impression. Hors offre gratuite (1er octobre au 15 janvier) :</b> saisie, consultation et sauvegarde libres, sans aperçus ; impression avec la mention « VERSION GRATUITE ». Word, Excel, fichiers PDF, import et collage demandent un code.</p><p style="font-size:12px;margin:6px 0">Identifiant de cet appareil : <b style="font-size:16px;letter-spacing:2px;user-select:all">' + licId() + '</b></p><textarea id="lic-code" aria-label="Code d\'activation" placeholder="Collez ici votre code d\'activation" style="width:100%;box-sizing:border-box;height:34px;resize:none"></textarea><p id="lic-msg" role="status" style="font-size:12px;color:#b3261e;margin:2px 0"></p><button type="button" id="lic-ok" style="padding:8px 18px;background:#1a3a2a;color:#fff;border:0;border-radius:7px;font-weight:800">Activer</button></div>';
   document.body.appendChild(d);
-  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licOffre() && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit. " + LIC_CONTACT : licExpiree() ? "La période gratuite est terminée. L'import, l'export et les téléchargements demandent un code. " + LIC_CONTACT : "Gratuit jusqu'au 31/01/2027. " + LIC_CONTACT;
+  d.querySelector("#lic-etat").textContent = LIC_OK ? "Activée jusqu'au " + LIC_JUSQUA + (LIC_NB ? ", " + LIC_NB + " classe(s)." : ", classes illimitées.") : licOffre() && licSansPreuve() ? "Connectez-vous à internet et rouvrez l'application pour continuer l'essai gratuit." : licExpiree() ? "La période gratuite est terminée. L'import, l'export et les téléchargements demandent un code." : "L'essai gratuit est en cours.";
+  if (!LIC_OK) d.querySelector("#lic-tab").innerHTML = licTableau();
   d.querySelector("#lic-non").onclick = function () { d.remove(); };
   var ev = document.createElement("button");
-  ev.type = "button"; ev.textContent = "Envoyer mon identifiant"; ev.style.cssText = "margin:6px;padding:9px 14px;border:0;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700";
+  ev.type = "button"; ev.textContent = "Envoyer mon identifiant"; ev.style.cssText = "margin:0 0 0 6px;padding:8px 14px;border:0;border-radius:8px;background:#1a3a2a;color:#fff;font-weight:700";
   ev.onclick = function () { gnEnvoyer("Saram École GN, identifiant de mon appareil : " + licId()); };
   d.querySelector("#lic-ok").parentNode.appendChild(ev);
   d.querySelector("#lic-ok").parentNode.appendChild(licContacts());
@@ -879,7 +889,7 @@ var SK = "gnc_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.55";
+var APP_VERSION = "2.61.60";
 var APP_BUILD = "31/12/2026";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
