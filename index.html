@@ -246,11 +246,11 @@ html,body{overscroll-behavior-y:none}</style>
 <dialog class="gd" id="guide-gn" aria-labelledby="guide-t"><div>
 <h2 id="guide-t">Guide d’utilisation</h2>
 <details id="apropos-gn"><summary style="cursor:pointer;font-weight:700;padding:8px 0">ℹ️ À propos de l’application</summary>
-<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version payante (édition licence), numéro 2.61.73 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez régulièrement une copie de sauvegarde (💾) hors de l’appareil.</li></ul></details>
+<ul><li><b>Saram École GN</b> : notes, élèves et documents scolaires.</li><li>Version payante (édition licence), numéro 2.61.80 du 01/01/2027.</li><li>Contact : <a href="mailto:bahousmane611@gmail.com">bahousmane611@gmail.com</a>, WhatsApp +224 622 31 46 95.</li><li>Gardez chaque semaine une copie de sauvegarde hors de l’appareil : bouton 🖨️, « 📦 Exporter tout / Importer ».</li></ul></details>
 <h3>1. Se connecter</h3><ul><li>Choisissez « Administrateur » ou « Visiteur », tapez le mot de passe, puis « Se connecter ».</li><li>En cas d’oubli, touchez « Mot de passe oublié ? » : le code est fourni par l’administrateur.</li></ul>
 <h3>2. Préparer l’école (administrateur)</h3><ol><li>Menu, puis « ⚙️ En-tête » : renseignez les informations qui figurent sur les documents.</li><li>Menu, puis « 🏫 Classes » : ajoutez vos classes.</li><li>Onglet « Inscription » : inscrivez les élèves ou importez une liste.</li></ol>
 <h3>3. Travailler au quotidien</h3><ul><li><b>Saisie</b> : entrez les notes, ou importez-les.</li><li><b>Résultats</b> : consultez les résultats du trimestre.</li><li>Sous « Plus » : <b>Fin d’An.</b>, <b>Par matière</b> et <b>Âges</b>.</li></ul>
-<h3>4. Imprimer et enregistrer</h3><ul><li>🖨️ : imprimer ou exporter un document.</li><li>💾 : enregistrer. Gardez régulièrement une copie de sauvegarde hors de l’appareil.</li><li>↶ ↷ : annuler ou rétablir. La corbeille permet de retrouver ce qui a été supprimé.</li></ul>
+<h3>4. Imprimer et enregistrer</h3><ul><li>🖨️ : imprimer ou exporter un document.</li><li>💾 : enregistrer sur cet appareil. Pour la copie de sauvegarde : bouton 🖨️, « 📦 Exporter tout / Importer », « ⬇️ Créer le dossier (.zip) », puis envoyez-la hors de l’appareil.</li><li>↶ ↷ : annuler ou rétablir. La corbeille permet de retrouver ce qui a été supprimé.</li></ul>
 <h3>5. Bons réflexes</h3><ul><li>Changez les mots de passe d’origine (Menu, « 🔑 Mot de passe »).</li><li>Déconnectez-vous avant de prêter l’appareil (Menu, « 🚪 Déconnexion »).</li><li>« Réinitialiser la classe » efface des données : sauvegardez avant.</li></ul>
 <h3>Besoin d’aide ?</h3><ul><li>Assistance par WhatsApp : <b>+224 622 31 46 95</b></li></ul>
 </div><form method="dialog"><button>Fermer</button></form></dialog>
@@ -911,7 +911,7 @@ var SK = "gnc_v10";
 
 // ═══ VERSION DE L'APPLICATION ═══
 // Pour publier une mise à jour : changer APP_VERSION (ex. 1.1.0 → 1.2.0). Les appareils la détectent seuls.
-var APP_VERSION = "2.61.73";
+var APP_VERSION = "2.61.80";
 var APP_BUILD = "01/01/2027";
 var VER_CHECK_MS = 5 * 60 * 1000;
 function vGt(a, b) {
@@ -972,6 +972,7 @@ function _fetchRemoteVersion() {
   return _fetchRemoteVersion.apply(this, arguments);
 }
 function applyUpdate() {
+  if (!navigator.onLine) { alert("Pas d’internet : vous pouvez continuer à travailler."); return; }
   return _applyUpdate.apply(this, arguments);
 } // ═══ INSTALLATION ET HORS CONNEXION ═══
 function _applyUpdate() {
@@ -1019,8 +1020,7 @@ function _applyUpdate() {
         case 19:
           _context21.prev = 19;
           _context21.t0 = _context21["catch"](0);
-          alert("Mise à jour impossible sans bonne connexion. L'application actuelle reste utilisable.");
-          location.reload();
+          alert("Connexion insuffisante : vous pouvez continuer à travailler.");
         case 23:
         case "end":
           return _context21.stop();
@@ -4425,6 +4425,7 @@ function ExportDlg(_ref32) {
             _context2.t10 = _context2.sent;
             _context2.t11 = racine + ".zip";
             (0, _context2.t9)(_context2.t10, _context2.t11, !fmts.pdf && !fmts.xlsx);
+            if (fmts.imp) try { localStorage.setItem("gnc_copie", String(Date.now())); } catch (e) {}
             setEtat("✅ ".concat(fichiers.length, " fichier(s) dans « ").concat(racine, ".zip » (dossier Téléchargements).").concat(fmts.xlsx && !window.ExcelJS ? " Excel indisponible sans connexion." : ""));
             _context2.next = 61;
             break;
@@ -11665,13 +11666,13 @@ function App() {
   useEffect(function () {
     if (session) sessionStorage.setItem("gnc_sess", JSON.stringify(session));else sessionStorage.removeItem("gnc_sess");
   }, [session]);
-  // Verrouillage après 2 minutes d'inactivité
+  // Verrouillage après 5 minutes d'inactivité
   useEffect(function () {
     if (!session) {
       sessionStorage.removeItem("gnc_act");
       return;
     }
-    var DELAI = 2 * 60 * 1000,
+    var DELAI = 5 * 60 * 1000,
       noter = function noter() {
         return sessionStorage.setItem("gnc_act", String(Date.now()));
       };
@@ -12123,7 +12124,9 @@ function App() {
   };
   var setACl = setAClR;
   // À chaque ouverture : choix de la classe ; trimestre mémorisé par classe sur cet appareil
-  var _useState183 = useState("classe"),
+  var repr = useRef(null);
+  if (repr.current === null) { try { repr.current = session && JSON.parse(sessionStorage.getItem("gnc_reprise")) || false; } catch (e) { repr.current = false; } }
+  var _useState183 = useState(repr.current ? null : "classe"),
     _useState184 = _slicedToArray(_useState183, 2),
     accueil = _useState184[0],
     setAccueil = _useState184[1];
@@ -12159,6 +12162,19 @@ function App() {
       setAccueil(null);
     } else setAccueil("tri");
   }, [aCl]);
+  // Après une actualisation : retour direct à la même classe et au même trimestre
+  useEffect(function () {
+    var r = repr.current;
+    if (!r) return;
+    repr.current = false;
+    if (appState.availableClasses.includes(r.c)) { setAClR(r.c); setATriR(r.t); } else setAccueil("classe");
+  }, []);
+  useEffect(function () {
+    try {
+      if (session && !accueil) sessionStorage.setItem("gnc_reprise", JSON.stringify({ c: aCl, t: aTri }));
+      else if (!session) sessionStorage.removeItem("gnc_reprise");
+    } catch (e) {}
+  }, [session, accueil, aCl, aTri]);
   var setATab = setATabR;
   var cd = appState.classesData[aCl] || mCl(aCl);
   var sigs = cd.sigs,
@@ -13190,7 +13206,7 @@ function App() {
       titre: actif ? actif.l : "Plus",
       fermer: true,
       fond: actif ? "#8a6a20" : "#555"
-    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (confirm("Actualiser l’application ?\nEnregistrez d’abord vos saisies (💾).")) applyUpdate(); }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
+    }, autres.map(bouton)), /*#__PURE__*/React.createElement("button", { type: "button", className: "ab", "aria-label": "Actualiser", title: "Actualiser l'application", onClick: function () { if (document.activeElement) document.activeElement.blur(); setTimeout(applyUpdate, 300); /* les saisies sont déjà enregistrées automatiquement */ }, style: { background: "#0b5a43", color: "#fff", minWidth: 34, justifyContent: "center" } }, "⟳", /*#__PURE__*/React.createElement("span", { className: "masque" }, " Actualiser")));
   }(), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -13895,6 +13911,24 @@ return caches.open(CACHE).then(function(c){return c.put(new URL("./index.html",b
 addEventListener("load",chercher);addEventListener("online",chercher);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chercher();});
 setInterval(chercher,15*60000);setInterval(appliquer,5000);})();
+</script>
+<script>/* Rappel de la copie de sauvegarde : une fois par semaine, pour l'administrateur */
+(function(){var JOUR=864e5;
+function voir(){try{
+var o=document.getElementById("rappel-copie"),sess=JSON.parse(sessionStorage.getItem("gnc_sess")||"null");
+if(!sess||sess.role!=="admin"||document.querySelector("main.cnx")){if(o)o.remove();return;}
+if(o||document.querySelector('[aria-label="Ouverture"]'))return;
+if(!/"(nom|prenom)":"[^"]/.test(localStorage.getItem("gnc_v10")||""))return;
+var n=Date.now(),copie=+localStorage.getItem("gnc_copie")||+localStorage.getItem("gnc_copie_debut");
+if(!copie){localStorage.setItem("gnc_copie_debut",n);return;}
+if(n-copie<7*JOUR||n<+localStorage.getItem("gnc_copie_plus"))return;
+var d=document.createElement("div");d.id="rappel-copie";d.className="np";d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:8px;right:8px;bottom:64px;max-width:460px;margin:auto;z-index:8000;background:#fff8dc;color:#1a1a1a;border:2px solid #b08020;border-radius:10px;padding:10px 12px;font:14px/1.4 Arial,sans-serif";
+d.innerHTML='<b>💾 Faites la copie de sauvegarde de la semaine.</b><br>Bouton 🖨️, « 📦 Exporter tout / Importer », « ⬇️ Créer le dossier (.zip) », puis envoyez-la hors de l’appareil.<br><button type="button" style="margin-top:8px;padding:8px 16px;border:0;border-radius:7px;background:#1a3a2a;color:#fff;font-weight:700">Plus tard</button>';
+d.querySelector("button").onclick=function(){localStorage.setItem("gnc_copie_plus",Date.now()+JOUR);d.remove();};
+document.body.appendChild(d);}catch(e){}}
+setInterval(function(){var o=document.getElementById("rappel-copie");
+if(o&&+localStorage.getItem("gnc_copie")>Date.now()-JOUR)o.remove();voir();},3000);})();
 </script>
 </body>
 </html>
